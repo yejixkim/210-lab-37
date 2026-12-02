@@ -34,8 +34,28 @@ void print_first_100(map<int, list<string>>& hash_table) {
             break;
         }
     }
-    
+
     cout << "Displayed " << count << " entries." << endl;
+}
+
+void search_key(map<int, list<string>>& hash_table) {
+    int key;
+
+    cout << "Enter hash index to search: ";
+    cin >> key;
+
+    auto it = hash_table.find(key);
+
+    if (it != hash_table.end()) {
+        cout << "Key found: " << key << endl;
+
+        for (string code : it->second) {
+            cout << code << endl;
+        }
+    }
+    else {
+        cout << "Key not found." << endl;
+    }
 }
 
 int main() {
@@ -86,7 +106,7 @@ int main() {
                 break;
 
             case 2:
-                cout << "Search for a key (coming soon)." << endl;
+                search_key(hash_table);
                 break;
 
             case 3:
