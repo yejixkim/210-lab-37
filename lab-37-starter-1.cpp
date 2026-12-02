@@ -58,6 +58,20 @@ void search_key(map<int, list<string>>& hash_table) {
     }
 }
 
+void add_key(map<int, list<string>>& hash_table) {
+    string code;
+
+    cout << "Enter a 12-character code to add: ";
+    cin >> code;
+
+    int index = gen_hash_index(code);
+
+    hash_table[index].push_back(code);
+
+    cout << "Code added successfully!" << endl;
+    cout << "Hash index: " << index << endl;
+}
+
 int main() {
     char a = 'A';
     cout << a << endl;
@@ -110,7 +124,7 @@ int main() {
                 break;
 
             case 3:
-                cout << "Add a key (coming soon)." << endl;
+                add_key(hash_table);
                 break;
 
             case 4:
