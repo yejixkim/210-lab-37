@@ -1,6 +1,17 @@
+// COMSC 210 | Lab 37 | Yeji Kim
 #include <iostream>
+#include <string>
 using namespace std;
 
+int sum_ascii(string str) {
+    int total = 0;
+
+    for (char c : str) {
+        total += (int)c;
+    }
+
+    return total;
+}
 
 int main() {
     char a = 'A';
