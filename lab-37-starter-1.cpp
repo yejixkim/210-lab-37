@@ -21,6 +21,8 @@ int main() {
     cout << b << endl;
     cout << (char) b << endl;
     
+    string test = "ABC";
+    cout << sum_ascii(test) << endl;
 
     return 0;
 }
