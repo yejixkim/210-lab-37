@@ -1,4 +1,4 @@
-// COMSC 210 | Lab 37 | Yeji Kim
+// COMSC 210 | Lab 38 | Yeji Kim
 #include <iostream>
 #include <string>
 #include <fstream>
@@ -14,6 +14,28 @@ int gen_hash_index(string str) {
     }
 
     return total;
+}
+
+void print_first_100(map<int, list<string>>& hash_table) {
+    int count = 0;
+
+    for (auto entry : hash_table) {
+        cout << entry.first << ": ";
+
+        for (string code : entry.second) {
+            cout << code << " ";
+        }
+
+        cout << endl;
+
+        count++;
+
+        if (count == 100) {
+            break;
+        }
+    }
+    
+    cout << "Displayed " << count << " entries." << endl;
 }
 
 int main() {
@@ -43,25 +65,51 @@ int main() {
         hash_table[index].push_back(code);
     }
 
-    int count = 0;
-
-    for (auto entry : hash_table) {
-        cout << entry.first << ": ";
-
-        for (string code : entry.second) {
-            cout << code << " ";
-        }
-
-        cout << endl;
-
-        count++;
-
-        if (count == 100) {
-            break;
-        }
-    }
-
     infile.close();
+
+    int choice;
+
+    do {
+        cout << "\nHash Table Menu" << endl;
+        cout << "1. Print first 100 entries" << endl;
+        cout << "2. Search for a key" << endl;
+        cout << "3. Add a key" << endl;
+        cout << "4. Remove a key" << endl;
+        cout << "5. Modify a key" << endl;
+        cout << "6. Exit" << endl;
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                print_first_100(hash_table);
+                break;
+
+            case 2:
+                cout << "Search for a key (coming soon)." << endl;
+                break;
+
+            case 3:
+                cout << "Add a key (coming soon)." << endl;
+                break;
+
+            case 4:
+                cout << "Remove a key (coming soon)." << endl;
+                break;
+
+            case 5:
+                cout << "Modify a key (coming soon)." << endl;
+                break;
+
+            case 6:
+                cout << "Exiting program." << endl;
+                break;
+
+            default:
+                cout << "Invalid choice. Please try again." << endl;
+        }
+
+    } while (choice != 6);
 
     return 0;
 }
