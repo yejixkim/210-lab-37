@@ -72,6 +72,23 @@ void add_key(map<int, list<string>>& hash_table) {
     cout << "Hash index: " << index << endl;
 }
 
+void remove_key(map<int, list<string>>& hash_table) {
+    int key;
+
+    cout << "Enter hash index to remove: ";
+    cin >> key;
+
+    auto it = hash_table.find(key);
+
+    if (it != hash_table.end()) {
+        hash_table.erase(it);
+        cout << "Key removed successfully!" << endl;
+    }
+    else {
+        cout << "Key not found." << endl;
+    }
+}
+
 int main() {
     char a = 'A';
     cout << a << endl;
@@ -128,7 +145,7 @@ int main() {
                 break;
 
             case 4:
-                cout << "Remove a key (coming soon)." << endl;
+                remove_key(hash_table);
                 break;
 
             case 5:
