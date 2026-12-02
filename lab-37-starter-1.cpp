@@ -1,6 +1,7 @@
 // COMSC 210 | Lab 37 | Yeji Kim
 #include <iostream>
 #include <string>
+#include <fstream>
 using namespace std;
 
 int sum_ascii(string str) {
@@ -23,6 +24,24 @@ int main() {
     
     string test = "ABC";
     cout << sum_ascii(test) << endl;
+
+    ifstream infile("lab-37-data-3.txt");
+
+    if (!infile) {
+        cout << "Error opening file." << endl;
+        return 1;
+    }
+
+    string code;
+    long long grand_total = 0;
+
+    while (infile >> code) {
+        grand_total += sum_ascii(code);
+    }
+
+    cout << "Grand total: " << grand_total << endl;
+
+    infile.close();
 
     return 0;
 }
