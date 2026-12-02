@@ -2,9 +2,11 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <map>
+#include <list>
 using namespace std;
 
-int sum_ascii(string str) {
+int gen_hash_index(string str) {
     int total = 0;
 
     for (char c : str) {
@@ -23,7 +25,7 @@ int main() {
     cout << (char) b << endl;
     
     string test = "ABC";
-    cout << sum_ascii(test) << endl;
+    cout << gen_hash_index(test) << endl;
 
     ifstream infile("lab-37-data-3.txt");
 
@@ -36,7 +38,7 @@ int main() {
     long long grand_total = 0;
 
     while (infile >> code) {
-        grand_total += sum_ascii(code);
+        grand_total += gen_hash_index(code);
     }
 
     cout << "Grand total: " << grand_total << endl;
