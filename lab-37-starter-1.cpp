@@ -35,13 +35,31 @@ int main() {
     }
 
     string code;
-    long long grand_total = 0;
-
+    map<int, list<string>> hash_table;
+    
     while (infile >> code) {
-        grand_total += gen_hash_index(code);
+        int index = gen_hash_index(code);
+
+        hash_table[index].push_back(code);
     }
 
-    cout << "Grand total: " << grand_total << endl;
+    int count = 0;
+
+    for (auto entry : hash_table) {
+        cout << entry.first << ": ";
+
+        for (string code : entry.second) {
+            cout << code << " ";
+        }
+
+        cout << endl;
+
+        count++;
+
+        if (count == 100) {
+            break;
+        }
+    }
 
     infile.close();
 
