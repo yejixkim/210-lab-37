@@ -5,6 +5,7 @@
 #include <map>
 #include <list>
 #include <algorithm>
+#include <limits>
 using namespace std;
 
 int gen_hash_index(string str) {
@@ -20,7 +21,7 @@ int gen_hash_index(string str) {
 void print_first_100(map<int, list<string>>& hash_table) {
     int count = 0;
 
-    for (auto entry : hash_table) {
+    for (const auto& entry : hash_table) {
         cout << entry.first << ": ";
 
         for (string code : entry.second) {
@@ -65,6 +66,11 @@ void add_key(map<int, list<string>>& hash_table) {
     cout << "Enter a 12-character code to add: ";
     cin >> code;
 
+    if (code.length() != 12) {
+        cout << "Invalid code. Must be 12 characters." << endl;
+        return;
+    }
+
     int index = gen_hash_index(code);
 
     hash_table[index].push_back(code);
@@ -108,6 +114,11 @@ void modify_key(map<int, list<string>>& hash_table) {
             cout << "Enter the new 12-character code: ";
             cin >> new_code;
 
+            if (new_code.length() != 12) {
+                cout << "Invalid code. Must be 12 characters." << endl;
+                return;
+            }
+
             it->second.erase(code_it);
 
             if (it->second.empty()) {
@@ -130,16 +141,6 @@ void modify_key(map<int, list<string>>& hash_table) {
 }
 
 int main() {
-    char a = 'A';
-    cout << a << endl;
-    cout << (int) a << endl;
-    int b = 66;
-    cout << b << endl;
-    cout << (char) b << endl;
-    
-    string test = "ABC";
-    cout << gen_hash_index(test) << endl;
-
     ifstream infile("lab-37-data-3.txt");
 
     if (!infile) {
@@ -169,7 +170,19 @@ int main() {
         cout << "5. Modify a key" << endl;
         cout << "6. Exit" << endl;
         cout << "Enter your choice: ";
-        cin >> choice;
+
+    if (!(cin >> choice)) {
+        if (cin.eof()) {
+            cout << "\nInput ended. Exiting program." << endl;
+            break;
+        }
+
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+        cout << "Invalid input. Please enter a number from 1 to 6." << endl;
+        continue;
+    }
 
         switch (choice) {
             case 1:
