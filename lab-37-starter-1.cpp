@@ -4,6 +4,7 @@
 #include <fstream>
 #include <map>
 #include <list>
+#include <algorithm>
 using namespace std;
 
 int gen_hash_index(string str) {
@@ -89,6 +90,45 @@ void remove_key(map<int, list<string>>& hash_table) {
     }
 }
 
+void modify_key(map<int, list<string>>& hash_table) {
+    string old_code;
+    string new_code;
+
+    cout << "Enter the code you want to modify: ";
+    cin >> old_code;
+
+    int old_index = gen_hash_index(old_code);
+
+    auto it = hash_table.find(old_index);
+
+    if (it != hash_table.end()) {
+        auto code_it = find(it->second.begin(), it->second.end(), old_code);
+
+        if (code_it != it->second.end()) {
+            cout << "Enter the new 12-character code: ";
+            cin >> new_code;
+
+            it->second.erase(code_it);
+
+            if (it->second.empty()) {
+                hash_table.erase(it);
+            }
+
+            int new_index = gen_hash_index(new_code);
+            hash_table[new_index].push_back(new_code);
+
+            cout << "Code modified successfully!" << endl;
+            cout << "New hash index: " << new_index << endl;
+        }
+        else {
+            cout << "Code not found." << endl;
+        }
+    }
+    else {
+        cout << "Code not found." << endl;
+    }
+}
+
 int main() {
     char a = 'A';
     cout << a << endl;
@@ -149,7 +189,7 @@ int main() {
                 break;
 
             case 5:
-                cout << "Modify a key (coming soon)." << endl;
+                modify_key(hash_table);
                 break;
 
             case 6:
